@@ -4,6 +4,7 @@ export class View {
     this.searchTownBtn = document.getElementById("search-town-btn");
 
     this.currentCity = document.getElementById("current-city");
+    this.currentDate = document.getElementById("current-date");
     this.currentTemp = document.getElementById("current-temp");
 
     this.currentDesc = document.getElementById("current-desc");
@@ -44,6 +45,7 @@ export class View {
 
   renderCurrentWeather(data) {
     this.currentCity.textContent = data.name;
+    this.currentDate.textContent = this.formatDate(data.dt, data.timezone);
     this.currentTemp.textContent = `${Math.round(data.main.temp)} °C`;
     this.currentDesc.textContent = data.weather[0].main;
     this.currentFeelsLike.textContent = `${Math.round(data.main.feels_like)} °C`;
@@ -126,6 +128,17 @@ export class View {
 
     htmlString += `</div>`;
     this.fiveDaysContainer.innerHTML = htmlString;
+  }
+
+  // Date in the searched city: timezone is its shift from UTC in seconds
+  formatDate(unixTime, timezone) {
+    let date = new Date((unixTime + timezone) * 1000);
+    return date.toLocaleDateString("uk-UA", {
+      day: "2-digit",
+      month: "2-digit",
+      year: "numeric",
+      timeZone: "UTC",
+    });
   }
 
   formatTime(unixTime) {
